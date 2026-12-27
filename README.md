@@ -1,8 +1,8 @@
-# EnergyAwareScheduler
+# PowerButler
 
-[Try the live simulator](https://autumn-44.github.io/EnergyAwareScheduler/) in a phone or desktop browser. Select **Mobile**, run the simulation, then switch on **Charging** and compare the start times. No installation is needed.
+[Try the live simulator](https://autumn-44.github.io/PowerButler/) in a phone or desktop browser. Select **Mobile**, run the simulation, then switch on **Charging** and compare the start times. No installation is needed.
 
-This Kotlin demo compares three ways to schedule simulated uploads. The app shows controls and results. The scheduler library handles timing, Android background work, local measurements and CSV generation.
+PowerButler is a Kotlin library and demo for Android. It compares three ways to schedule simulated uploads. The app shows controls and results. The scheduler library handles timing, Android background work, local measurements and CSV generation.
 
 | Strategy | How it chooses a start time |
 | --- | --- |
@@ -25,8 +25,8 @@ Version 1.2 adds a guided comparison and charts. An update over 1.0 or 1.1 signe
 Clone the repository and open its root folder in Android Studio.
 
 ```sh
-git clone https://github.com/Autumn-44/EnergyAwareScheduler.git
-cd EnergyAwareScheduler
+git clone https://github.com/Autumn-44/PowerButler.git
+cd PowerButler
 ```
 
 Use JDK 17 or 21 for Gradle and install Android SDK Platform 35 in SDK Manager. Both modules target Java 17. Let Android Studio sync Gradle. It creates a local SDK configuration for your machine. For a terminal-only build, set `ANDROID_HOME` to the Android SDK directory.

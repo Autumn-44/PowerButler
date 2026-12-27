@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "EnergyAwareScheduler"
+rootProject.name = "PowerButler"
 include(":app", ":scheduler")

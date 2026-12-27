@@ -139,7 +139,7 @@ $("#export").addEventListener("click", () => {
   }
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-  link.download = "scheduling-simulation.csv";
+  link.download = "powerbutler-simulation.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a0c14">
-  <title>EnergyAware Scheduler — Android task scheduling simulator</title>
-  <meta name="description" content="Try the Android scheduling strategies in your browser. Adjust battery, connectivity and deadlines to compare Baseline, Rules and Predictive scheduling.">
+  <meta name="theme-color" content="#fbf8ed">
+  <title>PowerButler — Android task scheduling simulator</title>
+  <meta name="description" content="Try PowerButler's Android scheduling strategies in your browser. Adjust battery, connectivity and deadlines to compare Baseline, Rules and Predictive scheduling.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="model.js" defer></script>
@@ -19,9 +20,7 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol>
-    <symbol id="android" viewBox="0 0 24 24"><path d="m5 3 3 5m11-5-3 5"/><path d="M1 18a11 11 0 0 1 22 0Z" fill="currentColor" stroke="none"/><path stroke="#101b22" stroke-width="2.1" d="M7 13h.1m9.8 0h.1"/></symbol>
-    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 18h11m4 0h3M3 12h9m4 0h5"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="18" r="2"/><circle cx="14" cy="12" r="2"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path d="m5 3 3 5m11-5-3 5"/><path d="M1 18a11 11 0 0 1 22 0Z" fill="currentColor" stroke="none"/><path stroke="#faf7ed" stroke-width="2.1" d="M7 13h.1m9.8 0h.1"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
@@ -36,14 +35,14 @@
 <a class="skip" href="#simulator">Skip to simulator</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="34" height="34">EnergyAware<span>Scheduler</span></a>
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="42" height="42">PowerButler</a>
     <nav id="navigation" aria-label="Main">
       <a href="#overview" aria-current="location">Overview</a>
       <a href="#simulator">Simulator</a>
-      <a href="#strategies">Strategies</a>
+      <a href="#strategies">How it works</a>
       <a href="#android-app">Android app</a>
     </nav>
-    <a class="btn repo" href="https://github.com/Autumn-44/EnergyAwareScheduler"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="btn repo" href="https://github.com/Autumn-44/PowerButler"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     <button type="button" class="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
   </div>
 </header>
@@ -51,15 +50,14 @@
   <section id="overview">
     <div class="wrap hero">
       <div class="intro">
-        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Android library <span>v1.2</span></div>
-        <h1>Energy-aware<br><em>task scheduling.</em></h1>
-        <p>See how battery level, network quality, and deadlines shape when Android runs background tasks.</p>
+        <h1>Some uploads<br><em>can wait.</em></h1>
+        <p>PowerButler helps Android apps choose when to upload based on battery level, network quality and the time left before a deadline.</p>
         <div class="buttons">
-          <a class="btn primary" href="#simulator"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Try the simulator</a>
-          <a class="btn" href="#strategies"><svg class="icon" aria-hidden="true"><use href="#book"/></svg> How it works</a>
+          <a class="btn primary" href="#simulator">Try the simulator <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="textLink" href="#android-app">Android setup</a>
         </div>
       </div>
-      <img class="art" src="assets/scheduler.svg" width="620" height="484" alt="">
+      <img class="art" src="assets/powerbutler.webp" width="1536" height="1024" fetchpriority="high" alt="A butler in a tailcoat strides along, balancing a yellow battery on a tray.">
     </div>
   </section>
   <section id="simulator" class="block">
@@ -98,10 +96,10 @@
             <label>Upload size<select name="size" id="size"><option value="1">1 MiB</option><option value="5" selected>5 MiB</option><option value="20">20 MiB</option></select></label>
             <label>Deadline<select name="deadline" id="deadline"><option value="5">5 seconds</option><option value="30" selected>30 seconds</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
           </div>
-          <label class="historyLabel">Example history<select name="history" id="history">
-            <option value="typical">Three changes · 12, 16, 24 s</option>
-            <option value="fast">Three changes · 2, 4, 8 s</option>
-            <option value="slow">Four changes · 14, 22, 30, 36 s</option>
+          <label class="historyLabel">Past waits (example)<select name="history" id="history">
+            <option value="typical">12, 16, 24 seconds</option>
+            <option value="fast">2, 4, 8 seconds</option>
+            <option value="slow">14, 22, 30, 36 seconds</option>
             <option value="none">No prior observations</option>
           </select></label>
         </form>
@@ -115,12 +113,12 @@
           </div>
         </div>
       </div>
-      <p class="note">Browser simulation · The animation shows the whole upload in four seconds. The model uses one second per MiB and example history. No files are uploaded or battery savings measured. Actual Android timing can vary.</p>
+      <p class="note">Browser simulation · The animation shows the whole upload in four seconds. The model uses one second per MiB and example history. It doesn’t upload files or measure battery savings. Actual Android timing can vary.</p>
     </div>
   </section>
   <section id="strategies" class="block">
     <div class="wrap">
-      <h2>How the strategies work</h2>
+      <h2>Three ways to time an upload</h2>
       <div class="cards">
         <article class="panel baseline"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><h3>Baseline</h3><p>Queue the upload right away. WorkManager waits for a connection and decides when Android can run it.</p></article>
         <article class="panel rules"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><h3>Rules</h3><p>Start while charging or on suitable Wi-Fi. Otherwise, group nearby tasks at a 15-second boundary when the deadline allows.</p></article>
@@ -143,13 +141,13 @@
   <section id="android-app" class="block">
     <div class="wrap android">
       <div><div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Kotlin · WorkManager · Room</div>
-        <h2>Run it on Android</h2>
+        <h2>Run PowerButler on Android</h2>
         <p>Clone the project, open it in Android Studio with SDK 35 and JDK 17 or 21, then run the app on Android 6.0 or newer. The demo uses simulated uploads.</p>
       </div>
-      <div class="buttons"><a class="btn primary" href="https://github.com/Autumn-44/EnergyAwareScheduler#start-here">Setup guide <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-      <a class="btn" href="https://github.com/Autumn-44/EnergyAwareScheduler/tree/main/scheduler">View library <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="buttons"><a class="btn primary" href="https://github.com/Autumn-44/PowerButler#start-here">Setup guide <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="btn" href="https://github.com/Autumn-44/PowerButler/tree/main/scheduler">View library <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>EnergyAwareScheduler · v1.2</span><a href="https://github.com/Autumn-44/EnergyAwareScheduler">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a href="#overview">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>PowerButler · Android library v1.2</span><a href="https://github.com/Autumn-44/PowerButler">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a href="#overview">Back to top ↑</a></div></footer>
 </body></html>

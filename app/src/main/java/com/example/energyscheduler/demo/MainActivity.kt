@@ -119,7 +119,7 @@ class MainActivity : ComponentActivity() {
                         if (report.groups.isNotEmpty()) list.addView(Button(this@MainActivity).apply {
                             setText(R.string.export_comparison)
                             isAllCaps = false
-                            setOnClickListener { exportSummary.launch("scheduler-comparison.csv") }
+                            setOnClickListener { exportSummary.launch("powerbutler-comparison.csv") }
                         }, spaced())
                     }
                     2 -> showForecasts(list, forecasts)
@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
         val dialog = AlertDialog.Builder(this).setTitle("History & CSV")
             .setView(panel)
             .setPositiveButton("Close", null)
-            .setNeutralButton("Full CSV") { _, _ -> export.launch("scheduler-history.csv") }
+            .setNeutralButton("Full CSV") { _, _ -> export.launch("powerbutler-history.csv") }
             .setNegativeButton("Clear log") { _, _ ->
                 if (!trial.isEnabled) {
                     notice("Wait for all tasks to finish before clearing history.")
@@ -239,7 +239,7 @@ class MainActivity : ComponentActivity() {
     private val sizes = listOf(1, 5, 20)
     private val ink = Color.rgb(20, 44, 39)
     private val muted = Color.rgb(84, 105, 99)
-    private val teal = Color.rgb(8, 127, 107)
+    private val teal = Color.rgb(23, 89, 68)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -251,7 +251,7 @@ class MainActivity : ComponentActivity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.rgb(242, 245, 244))
+            setBackgroundColor(Color.rgb(250, 247, 237))
         }
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -268,7 +268,9 @@ class MainActivity : ComponentActivity() {
         setContentView(root)
         ViewCompat.requestApplyInsets(root)
 
-        content.addView(label("Energy Scheduler", 27, ink, true))
+        content.addView(label(getString(R.string.app_name), 30, ink, true).apply {
+            typeface = Typeface.create("serif", Typeface.BOLD)
+        })
         content.addView(label("WorkManager • simulated uploads", 15, muted))
         val form = card()
         content.addView(form, spaced())
