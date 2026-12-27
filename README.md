@@ -1,5 +1,7 @@
 # EnergyAwareScheduler
 
+[Try the live simulator](https://autumn-44.github.io/EnergyAwareScheduler/) in a phone or desktop browser. Select **Mobile**, run the simulation, then switch on **Charging** and compare the start times. No installation is needed.
+
 This Kotlin demo compares three ways to schedule simulated uploads. The app shows controls and results. The scheduler library handles timing, Android background work, local measurements and CSV generation.
 
 | Strategy | How it chooses a start time |
@@ -9,6 +11,10 @@ This Kotlin demo compares three ways to schedule simulated uploads. The app show
 | Predictive | Uses previous observations to estimate a wait and falls back to Rules when needed |
 
 The uploads are simulations. No files are transmitted, and the demo alone cannot establish battery savings.
+
+The [website](docs/) illustrates the Android strategies using example observations and a request placed nine seconds before the next shared window. It runs locally in your browser. It cannot read your phone's history or reproduce Android's background scheduling delays. Its CSV contains simulated timings only.
+
+GitHub Pages serves `docs/` from `main`. To check the browser model with Node.js 20 or newer, run `node --test tests/web.test.cjs` from the project root.
 
 The [app](app/) depends on the [scheduler library](scheduler/). The repository includes [unit tests](scheduler/src/test/), [Room schema history](scheduler/schemas/) and the Gradle wrapper.
 
