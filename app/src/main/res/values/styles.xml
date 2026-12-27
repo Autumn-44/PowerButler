@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Energy Scheduler Demo</string>
+    <string name="run_all">Run all three</string>
+    <string name="stop_sequence">Stop after this trial</string>
+    <string name="comparison_help">Run Baseline, Rules and Predictive in sequence. Keep the app open and use the same connection and power source.</string>
+    <string name="export_comparison">Export comparison CSV</string>
+    <string name="run_trial">Run %1$s trial</string>
+    <string name="trial_submitted">%1$s trial %2$s submitted</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#087F6B</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#F2F5F4</item>
+        <item name="android:statusBarColor">#F2F5F4</item>
+        <item name="android:navigationBarColor">#F2F5F4</item>
+    </style>
+</resources>
